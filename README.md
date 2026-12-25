@@ -4,21 +4,27 @@
 
 - k8s/pod.yaml — basic single-container nginx Pod manifest for local Kubernetes testing.
 
-- k8s/deployment.yaml — 2-replica Deployment manifest managing kubepulse Pods with self-healing and label selectors.
+- k8s/deployment.yaml — 2-replica Deployment manifest managing kubepulse Pods with self-healing, label selectors, and a mounted ConfigMap volume.
 
 - k8s/service.yaml — NodePort Service exposing kubepulse-deploy on nodePort 30080.
+
+- k8s/configmap.yaml — ConfigMap storing a custom KubePulse HTML status page mounted into nginx.
+
+- k8s/ingress.yaml — nginx Ingress rule routing kubepulse.local to kubepulse-svc on port 80.
+
+- k8s/rbac.yaml — least-privilege ServiceAccount (kubepulse-reader), Role, and RoleBinding allowing only get/list/watch on Pods.
 
 ## How to Run:
 
 - minikube start --driver=docker
 
-- kubectl apply -f k8s/deployment.yaml && kubectl apply -f k8s/service.yaml
-
-- kubectl get deploy,pods,svc
+- kubectl apply -f k8s/configmap.yaml -f k8s/deployment.yaml -f k8s/service.yaml -f k8s/ingress.yaml -f k8s/rbac.yaml
 
 - curl http://$(minikube ip):30080
 
-- kubectl delete -f k8s/service.yaml -f k8s/deployment.yaml && minikube stop
+- kubectl auth can-i get pods --as=system:serviceaccount:default:kubepulse-reader
+
+- kubectl delete -f k8s/ && minikube stop
 
 ## Real Errors & Fixes:
 
