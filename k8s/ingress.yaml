@@ -1,0 +1,20 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kubepulse-ingress
+  labels:
+    app: kubepulse
+    owner: prashanth
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: kubepulse.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: kubepulse-svc
+                port:
+                  number: 80
