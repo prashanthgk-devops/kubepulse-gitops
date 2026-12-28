@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: gk-nginx-pod
+  labels:
+    app: gk-nginx
+    owner: prashanth-gk
+spec:
+  containers:
+  - name: gk-nginx
+    image: nginx:1.14.2
+    ports:
+    - containerPort: 80
