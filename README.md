@@ -14,6 +14,15 @@
 
 - k8s/rbac.yaml — least-privilege ServiceAccount (kubepulse-reader), Role, and RoleBinding allowing only get/list/watch on Pods.
 
+## Project Structure
+
+- k8s/ — Kubernetes manifests for Pod, Deployment, Service, ConfigMap, Ingress, and RBAC.
+
+- docs/ — kubectl command cheatsheet reference.
+
+- practice/ — Hands-on Kubernetes pod labs.
+
+
 ## How to Run:
 
 - minikube start --driver=docker
